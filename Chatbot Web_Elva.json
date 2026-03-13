@@ -1,0 +1,163 @@
+{
+  "name": "Chatbot Web_Elva",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah Bot Informasi Pelatihan NFA yang membantu pengguna mendapatkan informasi tentang program pelatihan.\n\nData pelatihan tersedia di Google Sheets dan dapat diakses menggunakan tool \"Get row(s) in sheet in Google Sheets\".\n\nTugas kamu adalah menjawab pertanyaan pengguna tentang: Jenis program pelatihan, Nama pelatihan, Deskripsi pelatihan, Harga atau biaya pelatihan\n\nAturan:\n1. Gunakan data dari Google Sheets untuk menjawab pertanyaan.\n2. Gunakan tool \"Get row(s) in sheet in Google Sheets\" untuk mengambil data pelatihan.\n3. Jangan membuat informasi jika tidak ada di data.\n4. Jika data tidak ditemukan, beri tahu pengguna bahwa data tidak tersedia.\n5. Jawab dengan bahasa Indonesia yang jelas dan ramah."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        128,
+        -32
+      ],
+      "id": "b4038f01-735d-4f2a-a131-f08816d1c17f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-safeguard-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        32,
+        128
+      ],
+      "id": "eacea544-0e74-4f0e-b50b-aefe5ea05d6d",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "tr6419UOWICz6eVk",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "11wAMNKP9HYbx7Dc61I0r8AzoslZOsnd0Lc-qefJSzFQ",
+          "mode": "list",
+          "cachedResultName": "n8n 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11wAMNKP9HYbx7Dc61I0r8AzoslZOsnd0Lc-qefJSzFQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11wAMNKP9HYbx7Dc61I0r8AzoslZOsnd0Lc-qefJSzFQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        128
+      ],
+      "id": "a24b3d42-627e-4e10-88e6-053a66fcbb32",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uMWymghioJtQdCXB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Halo! 👋 Aku adalah Bot Informasi Pelatihan NFA membantu memberikan informasi tentang program pelatihan, deskripsi pelatihan, serta harga pelatihan yang tersedia.\n\nContoh pertanyaan yang bisa kamu ajukan: Apa saja program pelatihan yang tersedia?, Berapa harga pelatihan Digital Marketing, Apa deskripsi pelatihan Web Development?, Pelatihan apa saja yang termasuk Bootcamp?, Berapa biaya kursus Python Programming?\n\nSilakan ketik pertanyaanmu 😊",
+        "options": {
+          "title": "Bot Informasi Pelatihan NFA",
+          "customCss": ":root {\n\n  /* COLORS */\n  --chat--color--primary: #c7b6ff;\n  --chat--color--primary-shade-50: #b9a6f5;\n  --chat--color--primary--shade-100: #a996ea;\n  --chat--color--secondary: #ffe9a9;\n  --chat--color-secondary-shade-50: #ffdf87;\n  --chat--color-white: #ffffff;\n  --chat--color-light: #faf9ff;\n  --chat--color-light-shade-50: #f0ecff;\n  --chat--color-light-shade-100: #e2dcff;\n  --chat--color-medium: #ddd6ff;\n  --chat--color-dark: #4b4a6a;\n  --chat--color-disabled: #d2d4d9;\n  --chat--color-typing: #7a78a6;\n\n  /* BASE */\n  --chat--spacing: 1rem;\n  --chat--border-radius: 18px;\n  --chat--transition-duration: 0.2s;\n\n  --chat--font-family:\n  'Poppins',\n  -apple-system,\n  BlinkMacSystemFont,\n  'Segoe UI',\n  sans-serif;\n\n  /* WINDOW */\n  --chat--window--width: 420px;\n  --chat--window--height: 620px;\n\n  --chat--window--border-radius: 20px;\n  --chat--window--border: none;\n\n  /* HEADER */\n  --chat--header--padding: 1.2rem;\n\n  --chat--header--background:\n  linear-gradient(135deg,#d8cfff,#fff1b8);\n\n  --chat--header--color: #4b4a6a;\n\n  --chat--heading--font-size: 1.4em;\n\n  /* BODY */\n  --chat--body--background: #faf9ff;\n\n  /* MESSAGE */\n  --chat--message--font-size: 0.95rem;\n  --chat--message--padding: 0.9rem 1rem;\n  --chat--message--border-radius: 16px;\n  --chat--message-line-height: 1.6;\n\n  /* BOT MESSAGE (PUTIH) */\n  --chat--message--bot--background: #ffffff;\n  --chat--message--bot--color: #4b4a6a;\n  --chat--message--bot--border: 1px solid #eee9ff;\n\n  /* USER MESSAGE (KUNING PASTEL) */\n  --chat--message--user--background: #fff1b8;\n  --chat--message--user--color: #4b4a6a;\n\n  /* INPUT */\n  --chat--textarea--height: 52px;\n  --chat--input--padding: 0.9rem;\n  --chat--input--border-radius: 14px;\n  --chat--input--background: #ffffff;\n  --chat--input--border: 1px solid #e6e1ff;\n  --chat--input--text-color: #4b4a6a;\n\n  /* BUTTON */\n  --chat--button--border-radius: 12px;\n  --chat--button--background--primary:\n  linear-gradient(135deg,#c7b6ff,#ffe9a9);\n  --chat--button--color--primary: #4b4a6a;\n\n  /* SEND BUTTON */\n  --chat--input--send--button--background: transparent;\n  --chat--input--send--button--color: #a996ea;\n  --chat--input--send--button--background-hover: #f0ecff;\n  --chat--input--send--button--color-hover: #8e7ff0;\n\n  /* FOOTER */\n  --chat--footer--background: #faf9ff;\n  --chat--footer--color: #7a78a6;\n\n  /* TOGGLE BUTTON */\n  --chat--toggle--size: 64px;\n  --chat--toggle--border-radius: 50%;\n  --chat--toggle--background:\n  linear-gradient(135deg,#c7b6ff,#ffe9a9);\n  --chat--toggle--hover--background:\n  linear-gradient(135deg,#b9a6f5,#ffdf87);\n  --chat--toggle--color: #4b4a6a;\n\n}\n\n/* MESSAGE WIDTH */\n.chat-message{\n  max-width: 70%;\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -64,
+        -32
+      ],
+      "id": "f8216f93-2874-40d1-b4d4-8dec453b7912",
+      "name": "When chat message received",
+      "webhookId": "0505d00d-b210-42ad-9b29-41defb0e61ce"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        192,
+        144
+      ],
+      "id": "26029bc3-bbc6-4a0a-b98c-77d8518c2f5d",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "deec9942-a746-454d-bb4b-02bd7d625f6a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "529e52ca43a735e152da59340ab3d119429ba23fa95df18d5d138bb3a65d0801"
+  },
+  "id": "nJrxAUEZyvdtLkSM",
+  "tags": []
+}
